@@ -17,7 +17,7 @@ class AppTheme {
       titleLarge: TextStyle(
         color: black,
         fontSize: 24,
-        fontWeight: FontWeight.w500,
+        fontWeight: FontWeight.bold,
       ),
       bodyLarge: TextStyle(
         color: black,

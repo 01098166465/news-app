@@ -3,10 +3,19 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:news/app_them.dart';
 
 import 'package:news/categories/categories_view.dart';
+import 'package:news/drawer/home_drawer.dart';
+import 'package:news/models/category_model.dart';
 import 'package:news/news/news_view.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   static const String routeName = '/home';
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  CategoryModel? selectedCategory;
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +23,10 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        title: Text('Home', style: textTheme.bodyLarge),
+        title: Text(
+          selectedCategory == null ? 'Home' : selectedCategory!.name,
+          style: textTheme.bodyLarge,
+        ),
         actions: [
           IconButton(
             icon: SvgPicture.asset(
@@ -27,9 +39,24 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
-      drawer: Drawer(backgroundColor: AppTheme.black),
+      drawer: HomeDrawer(onGoToHomeClicked: resetSelectedCategory),
 
-      body: NewsView(),
+      body: selectedCategory == null
+          ? CategoriesView(onCategorySelected: onCategorySelected)
+          : NewsView(categoryId: selectedCategory!.id),
     );
+  }
+
+  void onCategorySelected(CategoryModel category) {
+    setState(() {
+      selectedCategory = category;
+    });
+  }
+
+  void resetSelectedCategory() {
+    if (selectedCategory == null) return;
+    setState(() {
+      selectedCategory = null;
+    });
   }
 }

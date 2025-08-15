@@ -3,7 +3,9 @@ import 'package:news/categories/categer_item.dart';
 import 'package:news/models/category_model.dart';
 
 class CategoriesView extends StatelessWidget {
-  const CategoriesView({super.key});
+  void Function(CategoryModel) onCategorySelected;
+
+  CategoriesView({required this.onCategorySelected});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +23,9 @@ class CategoriesView extends StatelessWidget {
           child: ListView.separated(
             padding: EdgeInsets.symmetric(horizontal: 16),
             itemBuilder: (_, index) => GestureDetector(
-              onTap: () {},
+              onTap: () {
+                onCategorySelected(CategoryModel.categories[index]);
+              },
               child: CategoryItem(
                 category: CategoryModel.categories[index],
                 index: index,
