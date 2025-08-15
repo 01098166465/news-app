@@ -30,8 +30,13 @@ class AppTheme {
         fontWeight: FontWeight.bold,
       ),
       titleSmall: TextStyle(
-        color: gray,
+        color: black,
         fontSize: 14,
+        fontWeight: FontWeight.w500,
+      ),
+      labelSmall: TextStyle(
+        color: gray,
+        fontSize: 12,
         fontWeight: FontWeight.w500,
       ),
     ),
