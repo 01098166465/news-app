@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:news/app_them.dart';
-import 'package:news/categer_item.dart';
+
+import 'package:news/categories/categories_view.dart';
 
 class HomeScreen extends StatelessWidget {
   static const String routeName = '/home';
@@ -27,25 +28,7 @@ class HomeScreen extends StatelessWidget {
       ),
       drawer: Drawer(),
 
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(
-              "Good Morning\nHere is Some News For You",
-              style: textTheme.titleLarge,
-            ),
-          ),
-          Expanded(
-            child: ListView.separated(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              itemBuilder: (context, index) => CategoryItem(),
-              separatorBuilder: (_, __) => SizedBox(height: 16),
-              itemCount: 10,
-            ),
-          ),
-        ],
-      ),
+      body: CategoriesView(),
     );
   }
 }
