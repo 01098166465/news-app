@@ -5,7 +5,7 @@ class AppTheme {
   static const Color white = Color(0xFFFFFFFF);
   static const Color gray = Color(0xFFA0A0A0);
   static ThemeData lightTheme = ThemeData(
-    scaffoldBackgroundColor: white,
+    scaffoldBackgroundColor: Colors.white,
 
     appBarTheme: AppBarTheme(
       iconTheme: IconThemeData(color: black),

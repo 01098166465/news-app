@@ -6,6 +6,7 @@ import 'package:news/categories/categories_view.dart';
 import 'package:news/drawer/home_drawer.dart';
 import 'package:news/models/category_model.dart';
 import 'package:news/news/news_view.dart';
+import 'package:news/search/search_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   static const String routeName = '/home';
@@ -35,7 +36,9 @@ class _HomeScreenState extends State<HomeScreen> {
               height: 26,
               width: 26,
             ),
-            onPressed: () {},
+            onPressed: () => selectedCategory == null
+                ? null
+                : Navigator.of(context).pushNamed(SearchScreen.routeName),
           ),
         ],
       ),
