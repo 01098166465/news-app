@@ -6,7 +6,9 @@ import 'package:news/categories/categories_view.dart';
 import 'package:news/drawer/home_drawer.dart';
 import 'package:news/models/category_model.dart';
 import 'package:news/news/news_view.dart';
+import 'package:news/providers/theming_provider.dart';
 import 'package:news/search/search_screen.dart';
+import 'package:provider/provider.dart';
 
 class HomeScreen extends StatefulWidget {
   static const String routeName = '/home';
@@ -20,19 +22,28 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ThemingProvider themingProvider = Provider.of<ThemingProvider>(context);
     TextTheme textTheme = Theme.of(context).textTheme;
     return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: themingProvider.isDark ? AppTheme.black : AppTheme.white,
       appBar: AppBar(
+        backgroundColor: themingProvider.isDark
+            ? AppTheme.black
+            : AppTheme.white,
         title: Text(
           selectedCategory == null ? 'Home' : selectedCategory!.name,
-          style: textTheme.bodyLarge,
+          style: textTheme.bodyLarge!.copyWith(
+            color: themingProvider.isDark ? AppTheme.white : AppTheme.black,
+          ),
+        ),
+        iconTheme: IconThemeData(
+          color: themingProvider.isDark ? AppTheme.white : AppTheme.black,
         ),
         actions: [
           IconButton(
             icon: SvgPicture.asset(
               'assets/icons/Search.svg',
-              color: AppTheme.black,
+              color: themingProvider.isDark ? AppTheme.white : AppTheme.black,
               height: 26,
               width: 26,
             ),

@@ -2,17 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:news/app_them.dart';
+import 'package:news/providers/theming_provider.dart';
+import 'package:provider/provider.dart';
 
 class SearchTextForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
+    ThemingProvider themingProvider = Provider.of<ThemingProvider>(context);
     return TextFormField(
-      style: textTheme.bodyLarge,
+      style: textTheme.bodyLarge!.copyWith(
+        color: themingProvider.isDark ? AppTheme.white : AppTheme.black,
+      ),
 
       decoration: InputDecoration(
         suffixIcon: IconButton(
-          icon: Icon(Icons.clear, color: AppTheme.black),
+          icon: Icon(
+            Icons.clear,
+            color: themingProvider.isDark ? AppTheme.white : AppTheme.black,
+          ),
           onPressed: () {
             FocusScope.of(context).unfocus();
             SystemChannels.textInput.invokeMethod('TextInput.hide');
@@ -23,17 +31,23 @@ class SearchTextForm extends StatelessWidget {
           height: 24,
           width: 24,
           fit: BoxFit.scaleDown,
-          color: AppTheme.black,
+          color: themingProvider.isDark ? AppTheme.white : AppTheme.black,
         ),
         hintText: 'Search',
-        hintStyle: textTheme.bodyLarge,
+        hintStyle: textTheme.bodyLarge!.copyWith(
+          color: themingProvider.isDark ? AppTheme.white : AppTheme.black,
+        ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: AppTheme.black),
+          borderSide: BorderSide(
+            color: themingProvider.isDark ? AppTheme.white : AppTheme.black,
+          ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: AppTheme.black),
+          borderSide: BorderSide(
+            color: themingProvider.isDark ? AppTheme.white : AppTheme.black,
+          ),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),

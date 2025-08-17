@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:news/app_them.dart';
+import 'package:news/providers/theming_provider.dart';
+import 'package:provider/provider.dart';
 import 'package:timeago/timeago.dart' as timeago;
 import 'news_bottom_sheet.dart';
 
@@ -8,6 +10,7 @@ class NewsItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    ThemingProvider themingProvider = Provider.of<ThemingProvider>(context);
     DateTime dateTime = DateTime.now().subtract(Duration(minutes: 120));
     Size size = MediaQuery.of(context).size;
     TextTheme textTheme = Theme.of(context).textTheme;
@@ -33,7 +36,9 @@ class NewsItem extends StatelessWidget {
       },
       child: Container(
         decoration: BoxDecoration(
-          border: Border.all(color: AppTheme.black),
+          border: Border.all(
+            color: themingProvider.isDark ? AppTheme.white : AppTheme.black,
+          ),
           borderRadius: BorderRadius.circular(16),
         ),
         padding: const EdgeInsets.all(8),
@@ -52,7 +57,9 @@ class NewsItem extends StatelessWidget {
 
             Text(
               title,
-              style: textTheme.titleMedium,
+              style: textTheme.titleMedium!.copyWith(
+                color: themingProvider.isDark ? AppTheme.white : AppTheme.black,
+              ),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),

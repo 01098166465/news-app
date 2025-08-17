@@ -37,6 +37,7 @@ dependencies:
   flutter_native_splash: ^2.4.6
   flutter_svg: ^2.2.0
   timeago: ^3.7.1
+  provider: ^6.1.5
 
 dev_dependencies:
   flutter_test:

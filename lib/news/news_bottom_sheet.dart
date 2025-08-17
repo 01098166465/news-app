@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:news/app_them.dart';
 import 'package:news/news/news_details_screen.dart';
+import 'package:news/providers/theming_provider.dart';
+import 'package:provider/provider.dart';
 
 class NewsBottomSheet extends StatelessWidget {
   final String title;
@@ -16,12 +18,16 @@ class NewsBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    ThemingProvider themingProvider = Provider.of<ThemingProvider>(context);
     Size size = MediaQuery.of(context).size;
     TextTheme textTheme = Theme.of(context).textTheme;
 
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: AppTheme.black),
+        color: themingProvider.isDark ? AppTheme.white : AppTheme.black,
+        border: Border.all(
+          color: themingProvider.isDark ? AppTheme.white : AppTheme.black,
+        ),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Padding(
@@ -43,7 +49,9 @@ class NewsBottomSheet extends StatelessWidget {
 
             Text(
               title,
-              style: textTheme.titleMedium,
+              style: textTheme.titleMedium!.copyWith(
+                color: themingProvider.isDark ? AppTheme.black : AppTheme.white,
+              ),
               maxLines: 4,
               overflow: TextOverflow.ellipsis,
             ),
@@ -55,7 +63,9 @@ class NewsBottomSheet extends StatelessWidget {
               child: ElevatedButtonTheme(
                 data: ElevatedButtonThemeData(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppTheme.black,
+                    backgroundColor: themingProvider.isDark
+                        ? AppTheme.black
+                        : AppTheme.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -70,7 +80,9 @@ class NewsBottomSheet extends StatelessWidget {
                   child: Text(
                     "View Full Article",
                     style: textTheme.titleMedium!.copyWith(
-                      color: AppTheme.white,
+                      color: themingProvider.isDark
+                          ? AppTheme.white
+                          : AppTheme.black,
                     ),
                   ),
                 ),

@@ -3,6 +3,8 @@ import 'package:news/app_them.dart';
 import 'package:news/models/source_model.dart';
 import 'package:news/news/news_item.dart';
 import 'package:news/news/tab_item.dart';
+import 'package:news/providers/theming_provider.dart';
+import 'package:provider/provider.dart';
 
 class NewsView extends StatefulWidget {
   String categoryId;
@@ -22,6 +24,7 @@ class _NewsViewState extends State<NewsView> {
 
   @override
   Widget build(BuildContext context) {
+    ThemingProvider themingProvider = Provider.of<ThemingProvider>(context);
     return Column(
       children: [
         DefaultTabController(
@@ -29,7 +32,9 @@ class _NewsViewState extends State<NewsView> {
           child: TabBar(
             isScrollable: true,
             dividerColor: Colors.transparent,
-            indicatorColor: AppTheme.black,
+            indicatorColor: themingProvider.isDark
+                ? AppTheme.white
+                : AppTheme.black,
             tabAlignment: TabAlignment.start,
             labelPadding: EdgeInsetsDirectional.only(start: 16),
             tabs: sources

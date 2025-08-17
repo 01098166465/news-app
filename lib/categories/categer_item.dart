@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:news/app_them.dart';
 import 'package:news/models/category_model.dart';
+import 'package:news/providers/theming_provider.dart';
+import 'package:provider/provider.dart';
 
 class CategoryItem extends StatelessWidget {
   CategoryModel category;
@@ -10,6 +12,7 @@ class CategoryItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    ThemingProvider themingProvider = Provider.of<ThemingProvider>(context);
     TextTheme textTheme = Theme.of(context).textTheme;
     Size size = MediaQuery.of(context).size;
     return Container(
@@ -23,6 +26,10 @@ class CategoryItem extends StatelessWidget {
           fit: BoxFit.fill,
         ),
         borderRadius: BorderRadius.circular(24),
+        border: Border.all(
+          color: themingProvider.isDark ? AppTheme.white : AppTheme.black,
+          width: 1,
+        ),
       ),
       child: Container(
         decoration: BoxDecoration(
