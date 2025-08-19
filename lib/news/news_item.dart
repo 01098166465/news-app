@@ -1,21 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:news/app_them.dart';
+import 'package:news/models/news_response/news.dart';
 import 'package:news/providers/theming_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:timeago/timeago.dart' as timeago;
 import 'news_bottom_sheet.dart';
 
 class NewsItem extends StatelessWidget {
-  const NewsItem({super.key});
+  News news;
+
+  NewsItem(this.news);
 
   @override
   Widget build(BuildContext context) {
     ThemingProvider themingProvider = Provider.of<ThemingProvider>(context);
-    DateTime dateTime = DateTime.now().subtract(Duration(minutes: 120));
+    // DateTime dateTime = DateTime.now().subtract(Duration(minutes: 120));
     Size size = MediaQuery.of(context).size;
     TextTheme textTheme = Theme.of(context).textTheme;
-    const title =
-        "40-year-old man falls 200 feet to his death while canyoneering at national park.40-year-old man falls 200 feet to his death while canyoneering at national park";
+    //  const title =
+    //  "40-year-old man falls 200 feet to his death while canyoneering at national park.40-year-old man falls 200 feet to his death while canyoneering at national park";
 
     return InkWell(
       onTap: () {
@@ -27,8 +30,7 @@ class NewsItem extends StatelessWidget {
           isScrollControlled: true,
           builder: (context) {
             return NewsBottomSheet(
-              id: 0,
-              title: title,
+              title: news.title!,
               imagePath: "assets/images/news.png",
             );
           },
@@ -46,8 +48,9 @@ class NewsItem extends StatelessWidget {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(8),
-              child: Image.asset(
-                "assets/images/news.png",
+              child: Image.network(
+                news.urlToImage ??
+                    "https://as1.ftcdn.net/v2/jpg/05/03/24/40/1000_F_503244059_fRjgerSXBfOYZqTpei4oqyEpQrhbpOML.jpg",
                 height: size.height * 0.25,
                 fit: BoxFit.fill,
                 width: double.infinity,
@@ -56,7 +59,7 @@ class NewsItem extends StatelessWidget {
             const SizedBox(height: 10),
 
             Text(
-              title,
+              news.title!,
               style: textTheme.titleMedium!.copyWith(
                 color: themingProvider.isDark ? AppTheme.white : AppTheme.black,
               ),
@@ -68,8 +71,11 @@ class NewsItem extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text("By : Jon Haworth", style: textTheme.labelSmall),
-                Text(timeago.format(dateTime), style: textTheme.labelSmall),
+                Text("By : ${news.source!.name}", style: textTheme.labelSmall),
+                Text(
+                  timeago.format(DateTime.parse(news.publishedAt!)),
+                  style: textTheme.labelSmall,
+                ),
               ],
             ),
           ],

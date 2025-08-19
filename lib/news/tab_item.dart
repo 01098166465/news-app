@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import 'package:news/models/source_model.dart';
+import 'package:news/models/sources_response/source.dart';
 import 'package:news/providers/theming_provider.dart';
 import 'package:provider/provider.dart';
 
 class TabItem extends StatelessWidget {
-  SourceModel source;
+  Source source;
   bool isSelected;
 
   TabItem({super.key, required this.source, this.isSelected = false});
@@ -15,7 +15,7 @@ class TabItem extends StatelessWidget {
     ThemingProvider themingProvider = Provider.of<ThemingProvider>(context);
     TextTheme textTheme = Theme.of(context).textTheme;
     return Text(
-      source.name,
+      source.name!,
       style: themingProvider.isDark
           ? isSelected
                 ? textTheme.titleMedium!.copyWith(color: Colors.white)

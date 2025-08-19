@@ -17,14 +17,14 @@ class SearchScreen extends StatelessWidget {
         child: Column(
           children: [
             Padding(padding: const EdgeInsets.all(16), child: SearchTextForm()),
-            Expanded(
+            /* Expanded(
               child: ListView.separated(
                 padding: EdgeInsets.symmetric(horizontal: 16),
-                itemBuilder: (context, index) => NewsItem(),
+                itemBuilder: (context, index) => NewsItem(newsList[index]),
                 separatorBuilder: (_, __) => SizedBox(height: 16),
                 itemCount: 10,
               ),
-            ),
+            ),*/
           ],
         ),
       ),

@@ -7,13 +7,11 @@ import 'package:provider/provider.dart';
 class NewsBottomSheet extends StatelessWidget {
   final String title;
   final String imagePath;
-  final int id;
 
   const NewsBottomSheet({
     super.key,
     required this.title,
     required this.imagePath,
-    required this.id,
   });
 
   @override
