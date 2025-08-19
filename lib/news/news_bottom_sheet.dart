@@ -1,18 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:news/app_them.dart';
-import 'package:news/news/news_details_screen.dart';
+import 'package:news/models/news_response/news.dart';
+
 import 'package:news/providers/theming_provider.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class NewsBottomSheet extends StatelessWidget {
-  final String title;
-  final String imagePath;
+  News news;
 
-  const NewsBottomSheet({
-    super.key,
-    required this.title,
-    required this.imagePath,
-  });
+  NewsBottomSheet(this.news);
 
   @override
   Widget build(BuildContext context) {
@@ -36,8 +33,9 @@ class NewsBottomSheet extends StatelessWidget {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(8),
-              child: Image.asset(
-                imagePath,
+              child: Image.network(
+                news.urlToImage ??
+                    "https://as1.ftcdn.net/v2/jpg/05/03/24/40/1000_F_503244059_fRjgerSXBfOYZqTpei4oqyEpQrhbpOML.jpg",
                 height: size.height * 0.25,
                 fit: BoxFit.fill,
                 width: double.infinity,
@@ -46,7 +44,7 @@ class NewsBottomSheet extends StatelessWidget {
             const SizedBox(height: 10),
 
             Text(
-              title,
+              news.content ?? "",
               style: textTheme.titleMedium!.copyWith(
                 color: themingProvider.isDark ? AppTheme.black : AppTheme.white,
               ),
@@ -70,10 +68,14 @@ class NewsBottomSheet extends StatelessWidget {
                   ),
                 ),
                 child: ElevatedButton(
-                  onPressed: () {
-                    Navigator.of(
-                      context,
-                    ).pushNamed(NewsDetailsScreen.routeName);
+                  onPressed: () async {
+                    final Uri url = Uri.parse(news.url ?? "");
+                    if (await canLaunchUrl(url)) {
+                      await launchUrl(
+                        url,
+                        mode: LaunchMode.externalApplication,
+                      );
+                    }
                   },
                   child: Text(
                     "View Full Article",

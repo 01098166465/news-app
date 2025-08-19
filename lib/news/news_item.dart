@@ -29,10 +29,7 @@ class NewsItem extends StatelessWidget {
           ),
           isScrollControlled: true,
           builder: (context) {
-            return NewsBottomSheet(
-              title: news.title!,
-              imagePath: "assets/images/news.png",
-            );
+            return NewsBottomSheet(news);
           },
         );
       },

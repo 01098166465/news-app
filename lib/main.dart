@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:news/app_them.dart';
 import 'package:news/home_screen.dart';
-import 'package:news/news/news_details_screen.dart';
+
 import 'package:news/providers/theming_provider.dart';
 import 'package:news/search/search_screen.dart';
 import 'package:provider/provider.dart';
@@ -26,7 +26,7 @@ class NewsApp extends StatelessWidget {
       initialRoute: HomeScreen.routeName,
       routes: {
         HomeScreen.routeName: (context) => HomeScreen(),
-        NewsDetailsScreen.routeName: (context) => NewsDetailsScreen(),
+
         SearchScreen.routeName: (context) => SearchScreen(),
       },
       theme: AppTheme.lightTheme,
