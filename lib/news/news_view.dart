@@ -95,7 +95,7 @@ class _NewsViewState extends State<NewsView> {
                             ),
                             SizedBox(height: 8),
                             Text(
-                              "لا توجد أخبار متاحة لهذا المصدر",
+                              "no news found",
                               style: Theme.of(context).textTheme.bodyLarge,
                               textAlign: TextAlign.center,
                             ),

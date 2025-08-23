@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:news/app_them.dart';
 import 'package:news/models/news_response/news.dart';
@@ -14,12 +15,9 @@ class NewsItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     ThemingProvider themingProvider = Provider.of<ThemingProvider>(context);
-    // DateTime dateTime = DateTime.now().subtract(Duration(minutes: 120));
+
     Size size = MediaQuery.of(context).size;
     TextTheme textTheme = Theme.of(context).textTheme;
-    //  const title =
-    //  "40-year-old man falls 200 feet to his death while canyoneering at national park.40-year-old man falls 200 feet to his death while canyoneering at national park";
-
     return InkWell(
       onTap: () {
         showModalBottomSheet(
@@ -45,9 +43,13 @@ class NewsItem extends StatelessWidget {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(8),
-              child: Image.network(
-                news.urlToImage ??
+              child: CachedNetworkImage(
+                imageUrl:
+                    news.urlToImage ??
                     "https://as1.ftcdn.net/v2/jpg/05/03/24/40/1000_F_503244059_fRjgerSXBfOYZqTpei4oqyEpQrhbpOML.jpg",
+
+                placeholder: (context, url) => CircularProgressIndicator(),
+                errorWidget: (context, url, error) => Icon(Icons.error),
                 height: size.height * 0.25,
                 fit: BoxFit.fill,
                 width: double.infinity,

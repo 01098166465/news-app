@@ -25,4 +25,15 @@ class APIService {
     Map<String, dynamic> json = jsonDecode(response.body);
     return NewsResponse.fromJson(json);
   }
+
+  static Future<NewsResponse> getEveryThingArticles(String searchValue) async {
+    Uri uri = Uri.https(APIConstants.baseURL, APIConstants.searchEndpoint, {
+      'apiKey': APIConstants.apiKey,
+      'q': searchValue,
+      'sortBy': 'publishedAt',
+    });
+    http.Response response = await http.get(uri);
+    Map<String, dynamic> json = jsonDecode(response.body);
+    return NewsResponse.fromJson(json);
+  }
 }

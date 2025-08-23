@@ -6,15 +6,21 @@ import 'package:news/providers/theming_provider.dart';
 import 'package:provider/provider.dart';
 
 class SearchTextForm extends StatelessWidget {
+  final Function(String) onSubmit;
+
+  const SearchTextForm({Key? key, required this.onSubmit}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
     ThemingProvider themingProvider = Provider.of<ThemingProvider>(context);
+
     return TextFormField(
       style: textTheme.bodyLarge!.copyWith(
         color: themingProvider.isDark ? AppTheme.white : AppTheme.black,
       ),
 
+      onFieldSubmitted: onSubmit,
       decoration: InputDecoration(
         suffixIcon: IconButton(
           icon: Icon(
