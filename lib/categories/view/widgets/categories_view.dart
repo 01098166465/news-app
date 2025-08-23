@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:news/categories/categer_item.dart';
-import 'package:news/models/category_model.dart';
+import 'package:news/categories/view/widgets/categer_item.dart';
+import 'package:news/categories/data/models/category_model.dart';
 import 'package:news/providers/theming_provider.dart';
 import 'package:provider/provider.dart';
 
 class CategoriesView extends StatelessWidget {
-  void Function(CategoryModel) onCategorySelected;
+  final ValueChanged<CategoryModel> onCategorySelected;
 
-  CategoriesView({required this.onCategorySelected});
+  const CategoriesView({Key? key, required this.onCategorySelected})
+    : super(key: key);
 
   @override
   Widget build(BuildContext context) {

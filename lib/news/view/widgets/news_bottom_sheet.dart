@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:news/app_them.dart';
-import 'package:news/models/news_response/news.dart';
+import 'package:news/shared/app_them.dart';
+import 'package:news/news/data/models/news.dart';
 
 import 'package:news/providers/theming_provider.dart';
 import 'package:provider/provider.dart';
