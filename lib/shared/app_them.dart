@@ -4,12 +4,13 @@ class AppTheme {
   static const Color black = Color(0xFF171717);
   static const Color white = Color(0xFFFFFFFF);
   static const Color gray = Color(0xFFA0A0A0);
+
   static ThemeData lightTheme = ThemeData(
-    scaffoldBackgroundColor: white,
+    scaffoldBackgroundColor: Colors.white,
 
     appBarTheme: AppBarTheme(
       iconTheme: IconThemeData(color: black),
-      backgroundColor: white,
+
       centerTitle: true,
       titleTextStyle: TextStyle(color: black),
     ),
@@ -17,7 +18,7 @@ class AppTheme {
       titleLarge: TextStyle(
         color: black,
         fontSize: 24,
-        fontWeight: FontWeight.w500,
+        fontWeight: FontWeight.bold,
       ),
       bodyLarge: TextStyle(
         color: black,
@@ -30,8 +31,13 @@ class AppTheme {
         fontWeight: FontWeight.bold,
       ),
       titleSmall: TextStyle(
-        color: gray,
+        color: black,
         fontSize: 14,
+        fontWeight: FontWeight.w500,
+      ),
+      labelSmall: TextStyle(
+        color: gray,
+        fontSize: 12,
         fontWeight: FontWeight.w500,
       ),
     ),
@@ -40,10 +46,10 @@ class AppTheme {
   static ThemeData darkTheme = ThemeData(
     scaffoldBackgroundColor: black,
     appBarTheme: AppBarTheme(
-      iconTheme: IconThemeData(color: black),
-      backgroundColor: black,
+      iconTheme: IconThemeData(color: white),
+
       centerTitle: true,
-      titleTextStyle: TextStyle(color: black),
+      titleTextStyle: TextStyle(color: white),
     ),
     textTheme: TextTheme(
       titleLarge: TextStyle(

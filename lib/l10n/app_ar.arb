@@ -1,0 +1,25 @@
+{
+    "newsapp":"تطبيق الاخبار",
+    "gotohome":"الذهاب للصفحة الرئيسية",
+    "theming":"الوضع الداكن",
+    "selectedCategory": " {name}",
+    "language":"اللغة",
+    "home":"الصفحة الرئيسية",
+    "goodmorininghereissomenewsforyou":"صباح الخير هنا لديك بعض الاخبار لك",
+    "category_general": "عام",
+"category_business": "تجارة",
+"category_sports": "رياضة",
+"category_health": "صحة",
+"category_science": "علوم",
+"category_technology": "تكنولوجيا",
+"category_entertainment": "ترفيه",
+"toast": "يرجى اختيار القسم اولا",
+
+
+
+    "searchnews":"صفحه البحث",
+    "searchfornews":"ابحث عن الاخبار"
+
+
+    
+}
