@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:news/shared/wigets/service_locator.dart';
 
-import 'package:news/sources/data/data_sources/sources_data_source.dart';
 import 'package:news/sources/data/models/source.dart';
-import 'package:news/sources/data/models/sources_response.dart';
+import 'package:news/sources/data/repositories/sources_repository.dart';
 
 class SourcesViewModel with ChangeNotifier {
-  SourcesDataSource dataSource = SourcesDataSource();
+  late SourcesRepository repository;
+
+  SourcesViewModel() {
+    repository = SourcesRepository(ServiceLocator.sourceDataSource);
+  }
   List<Source> sources = [];
   String? errorMassage;
   bool isLoading = false;
@@ -14,12 +18,7 @@ class SourcesViewModel with ChangeNotifier {
     isLoading = true;
 
     try {
-      SourcesResponse response = await dataSource.getSources(categoryId);
-      if (response.status == "ok" && response.sources != null) {
-        sources = response.sources!;
-      } else {
-        errorMassage = "failed to get sources";
-      }
+      sources = await repository.getSources(categoryId);
     } catch (error) {
       errorMassage = error.toString();
     }

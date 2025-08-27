@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:news/categories/view/widgets/categories_view.dart';
 import 'package:news/home/view/search/search_screen.dart';
 import 'package:news/home/view/widgets/home_drawer.dart';
@@ -48,7 +49,15 @@ class _HomeScreenState extends State<HomeScreen> {
               width: 26,
             ),
             onPressed: () => selectedCategory == null
-                ? null
+                ? Fluttertoast.showToast(
+                    msg: "Please select a category first",
+                    toastLength: Toast.LENGTH_SHORT,
+                    gravity: ToastGravity.CENTER,
+                    timeInSecForIosWeb: 1,
+                    backgroundColor: Colors.red,
+                    textColor: Colors.white,
+                    fontSize: 16.0,
+                  )
                 : Navigator.of(context).pushNamed(SearchScreen.routeName),
           ),
         ],
