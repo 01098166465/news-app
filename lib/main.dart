@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:news/app_them.dart';
 import 'package:news/home_screen.dart';
+import 'package:news/shared/app_them.dart';
 
 import 'package:news/providers/theming_provider.dart';
-import 'package:news/search/search_screen.dart';
+import 'package:news/home/view/search/search_screen.dart';
 import 'package:provider/provider.dart';
 
 void main() {

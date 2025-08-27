@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:news/app_them.dart';
-import 'package:news/models/news_response/news.dart';
+import 'package:news/shared/app_them.dart';
+import 'package:news/news/data/models/news.dart';
 import 'package:news/providers/theming_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:timeago/timeago.dart' as timeago;
