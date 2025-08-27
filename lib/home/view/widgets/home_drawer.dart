@@ -29,7 +29,10 @@ class HomeDrawer extends StatelessWidget {
             alignment: Alignment.center,
             child: Text(
               AppLocalizations.of(context)!.newsapp,
-              style: textTheme.titleLarge,
+              style: textTheme.titleLarge!.copyWith(
+                color: AppTheme.black,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
 
@@ -137,7 +140,10 @@ class HomeDrawer extends StatelessWidget {
                     iconEnabledColor: AppTheme.black,
 
                     value: themingProvider.languageCode,
-                    style: textTheme.titleLarge,
+                    style: textTheme.titleLarge!.copyWith(
+                      color: AppTheme.black,
+                      fontWeight: FontWeight.bold,
+                    ),
                     items: language
                         .map(
                           (language) => DropdownMenuItem(
