@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:news/categories/view/widgets/categer_item.dart';
 import 'package:news/categories/data/models/category_model.dart';
+import 'package:news/l10n/app_localizations.dart';
 import 'package:news/providers/theming_provider.dart';
 import 'package:provider/provider.dart';
 
@@ -19,7 +20,7 @@ class CategoriesView extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.all(16),
           child: Text(
-            "Good Morning\nHere is Some News For You",
+            AppLocalizations.of(context)!.goodmorininghereissomenewsforyou,
             style: textTheme.titleLarge!.copyWith(
               color: themingProvider.isDark ? Colors.white : Colors.black,
             ),

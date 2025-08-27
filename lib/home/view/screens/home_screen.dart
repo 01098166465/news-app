@@ -4,6 +4,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:news/categories/view/widgets/categories_view.dart';
 import 'package:news/home/view/search/search_screen.dart';
 import 'package:news/home/view/widgets/home_drawer.dart';
+import 'package:news/l10n/app_localizations.dart';
 import 'package:news/news/view/widgets/news_view.dart';
 import 'package:news/providers/theming_provider.dart';
 import 'package:news/shared/app_them.dart';
@@ -32,11 +33,14 @@ class _HomeScreenState extends State<HomeScreen> {
             ? AppTheme.black
             : AppTheme.white,
         title: Text(
-          selectedCategory == null ? 'Home' : selectedCategory!.name,
+          selectedCategory == null
+              ? AppLocalizations.of(context)!.home
+              : selectedCategory!.getTranslatedName(context),
           style: textTheme.bodyLarge!.copyWith(
             color: themingProvider.isDark ? AppTheme.white : AppTheme.black,
           ),
         ),
+
         iconTheme: IconThemeData(
           color: themingProvider.isDark ? AppTheme.white : AppTheme.black,
         ),
@@ -50,9 +54,9 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             onPressed: () => selectedCategory == null
                 ? Fluttertoast.showToast(
-                    msg: "Please select a category first",
+                    msg: AppLocalizations.of(context)!.toast,
                     toastLength: Toast.LENGTH_SHORT,
-                    gravity: ToastGravity.CENTER,
+                    gravity: ToastGravity.TOP,
                     timeInSecForIosWeb: 1,
                     backgroundColor: Colors.red,
                     textColor: Colors.white,

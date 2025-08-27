@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:news/l10n/app_localizations.dart';
 import 'package:news/shared/app_them.dart';
 import 'package:news/providers/theming_provider.dart';
 import 'package:provider/provider.dart';
@@ -8,7 +9,10 @@ class HomeDrawer extends StatelessWidget {
   VoidCallback onGoToHomeClicked;
 
   HomeDrawer({required this.onGoToHomeClicked});
-
+  List<Language> language = [
+    Language(code: "en", name: "English"),
+    Language(code: "ar", name: "العربية"),
+  ];
   @override
   Widget build(BuildContext context) {
     ThemingProvider themingProvider = Provider.of<ThemingProvider>(context);
@@ -23,7 +27,10 @@ class HomeDrawer extends StatelessWidget {
             height: size.height * 0.2,
             color: AppTheme.white,
             alignment: Alignment.center,
-            child: Text("News App", style: textTheme.titleLarge),
+            child: Text(
+              AppLocalizations.of(context)!.newsapp,
+              style: textTheme.titleLarge,
+            ),
           ),
 
           Padding(
@@ -33,26 +40,31 @@ class HomeDrawer extends StatelessWidget {
                 onGoToHomeClicked();
                 Navigator.pop(context);
               },
-              child: Row(
-                children: [
-                  SvgPicture.asset(
-                    'assets/icons/Home.svg',
-                    color: AppTheme.white,
-                    height: 26,
-                    width: 26,
-                  ),
-                  SizedBox(width: 8),
-                  Text(
-                    "Go To Home",
-                    style: textTheme.bodyLarge!.copyWith(color: AppTheme.white),
-                  ),
-                ],
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    SvgPicture.asset(
+                      'assets/icons/Home.svg',
+                      color: AppTheme.white,
+                    ),
+                    SizedBox(width: 8),
+                    Text(
+                      AppLocalizations.of(context)!.gotohome,
+                      style: textTheme.bodyLarge!.copyWith(
+                        color: AppTheme.white,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Column(
+              spacing: 10,
               children: [
                 Divider(color: AppTheme.white),
 
@@ -67,7 +79,7 @@ class HomeDrawer extends StatelessWidget {
                     ),
 
                     Text(
-                      "Theming",
+                      AppLocalizations.of(context)!.theming,
                       style: textTheme.bodyLarge!.copyWith(
                         color: AppTheme.white,
                       ),
@@ -79,6 +91,11 @@ class HomeDrawer extends StatelessWidget {
                         themingProvider.changeTheme(
                           isDark ? ThemeMode.dark : ThemeMode.light,
                         );
+                        if (isDark) {
+                          Navigator.pop(context);
+                        } else {
+                          Navigator.pop(context);
+                        }
                       },
                     ),
                   ],
@@ -96,12 +113,47 @@ class HomeDrawer extends StatelessWidget {
                     ),
                     SizedBox(width: 8),
                     Text(
-                      "Language",
+                      AppLocalizations.of(context)!.language,
                       style: textTheme.bodyLarge!.copyWith(
                         color: AppTheme.white,
                       ),
                     ),
                   ],
+                ),
+                Container(
+                  width: double.infinity,
+
+                  padding: EdgeInsets.symmetric(horizontal: 16),
+                  decoration: BoxDecoration(
+                    color: AppTheme.white,
+                    border: Border.all(color: AppTheme.white),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+
+                  child: DropdownButton(
+                    borderRadius: BorderRadius.circular(16),
+                    underline: SizedBox(),
+                    isExpanded: true,
+                    iconEnabledColor: AppTheme.black,
+
+                    value: themingProvider.languageCode,
+                    style: textTheme.titleLarge,
+                    items: language
+                        .map(
+                          (language) => DropdownMenuItem(
+                            value: language.code,
+                            child: Text(language.name),
+                          ),
+                        )
+                        .toList(),
+                    onChanged: (languageCode) {
+                      if (languageCode == null) return;
+                      {
+                        Navigator.pop(context);
+                      }
+                      themingProvider.changeLanguage(languageCode);
+                    },
+                  ),
                 ),
               ],
             ),
@@ -110,4 +162,10 @@ class HomeDrawer extends StatelessWidget {
       ),
     );
   }
+}
+
+class Language {
+  String code;
+  String name;
+  Language({required this.code, required this.name});
 }

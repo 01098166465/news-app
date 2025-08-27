@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:news/api/api_service.dart';
+import 'package:news/l10n/app_localizations.dart';
 import 'package:news/shared/app_them.dart';
 import 'package:news/news/data/models/news_response.dart';
 import 'package:news/news/data/models/news.dart';
@@ -65,7 +66,7 @@ class _SearchScreenState extends State<SearchScreen> {
           ),
         ),
         title: Text(
-          "Search News",
+          AppLocalizations.of(context)!.searchnews,
           style: textTheme.titleLarge!.copyWith(
             color: themingProvider.isDark ? AppTheme.white : AppTheme.black,
           ),
@@ -85,7 +86,7 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
               controller: searchController,
               decoration: InputDecoration(
-                hintText: "Search for news...",
+                hintText: AppLocalizations.of(context)!.searchfornews,
                 hintStyle: textTheme.bodyLarge!.copyWith(
                   color: themingProvider.isDark
                       ? AppTheme.white

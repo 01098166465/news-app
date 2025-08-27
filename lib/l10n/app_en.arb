@@ -1,0 +1,24 @@
+{
+    "newsapp":"News App",
+    "gotohome":"Go to Home",
+    "selectedCategory": " {name}",
+    "theming":"Theming",
+    "language":"Language",
+    "home":"Home",
+    "goodmorininghereissomenewsforyou":"Goodmorining here is some news for you",
+   "category_general": "General",
+"category_business": "Business",
+"category_sports": "Sports",
+"category_health": "Health",
+"category_science": "Science",
+"category_technology": "Technology",
+"category_entertainment": "Entertainment",
+"toast": "Please select a category first",
+
+
+    "searchnews":"Search News",
+    "searchfornews":"Search for news"
+
+
+    
+}
